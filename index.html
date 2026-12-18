@@ -1,135 +1,525 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fff8f1" />
-  <title>CampusSync — Student ordering flow</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusSync — Student Ordering Flow</title>
   <style>
-    :root{--orange:#f15b2a;--orange-dark:#d9471a;--ink:#25221f;--muted:#77716b;--cream:#fff8f1;--paper:#fff;--line:#eee4da;--green:#187a52;--green-bg:#e8f6ef;--shadow:0 18px 48px rgba(73,43,21,.08)}
-    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #ffb28f;outline-offset:2px}.shell{max-width:1240px;margin:auto;padding:0 28px 44px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1e8df}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 6px 14px #f15b2a36}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:-2px}.top-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.avatar{width:35px;height:35px;border-radius:50%;background:#ffe3d3;color:#a8401b;display:grid;place-items:center;font-weight:800}.pill{border:1px solid #f2cdbd;color:#a8401b;background:#fff1e9;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.hero{padding:35px 0 26px;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}.eyebrow{color:var(--orange-dark);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;line-height:1.08;margin:0;max-width:650px}.hero p{color:var(--muted);margin:10px 0 0;max-width:570px}.steps{display:flex;align-items:center;gap:8px;white-space:nowrap;padding-bottom:5px}.step{display:flex;align-items:center;gap:7px;color:#a39a91;font-weight:700;font-size:12px}.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid #e5dacf;background:#fff;font-size:11px}.step.active{color:var(--orange-dark)}.step.active .n{background:var(--orange);border-color:var(--orange);color:#fff}.step-line{width:24px;height:1px;background:#e5dacf}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.9fr);gap:22px;align-items:start}.main-card,.side-card{background:var(--paper);border:1px solid #f0e6dc;border-radius:20px;box-shadow:var(--shadow)}.main-card{padding:24px}.side-card{padding:22px;position:sticky;top:20px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:19px}.section-head h2{font-size:20px;letter-spacing:-.5px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:4px 0 0}.campus-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:25px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:11px;font-weight:800;color:#675f58;letter-spacing:.05em;text-transform:uppercase}.field select{height:45px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;color:var(--ink)}.section-rule{height:1px;background:#f1e9e1;margin:22px 0}.restaurant-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.restaurant{border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;background:#fff;transition:.18s}.restaurant:hover{border-color:#f4a486;transform:translateY(-1px)}.restaurant.selected{border:2px solid var(--orange);background:#fff9f5;padding:12px}.food-art{height:86px;border-radius:11px;display:grid;place-items:center;font-size:41px;background:linear-gradient(135deg,#fff0dd,#ffe2cc);margin-bottom:10px}.restaurant:nth-child(2) .food-art{background:linear-gradient(135deg,#f3f2d9,#e4ebc6)}.restaurant:nth-child(3) .food-art{background:linear-gradient(135deg,#ffe2da,#ffc7b6)}.restaurant strong{display:block;font-size:13px}.restaurant .meta{font-size:11px;color:var(--muted);margin-top:3px}.menu-list{display:grid;gap:10px}.menu-item{display:flex;align-items:center;gap:12px;border:1px solid #f1e9e1;border-radius:13px;padding:11px 12px}.menu-emoji{width:45px;height:45px;border-radius:12px;background:#fff1e7;display:grid;place-items:center;font-size:25px;flex:none}.menu-copy{flex:1;min-width:0}.menu-copy strong{font-size:13px;display:block}.menu-copy p{margin:3px 0 0;color:var(--muted);font-size:11px}.price{font-weight:800;font-size:13px;margin-right:6px}.add-btn{border:1px solid #f3b39a;border-radius:9px;background:#fff8f4;color:var(--orange-dark);font-weight:800;padding:7px 13px;font-size:12px;min-width:66px}.add-btn:hover{background:#ffede4}.cart-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}.cart-title h2{font-size:18px;margin:0}.cart-count{background:#fff0e7;color:var(--orange-dark);border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}.empty{border:1px dashed #e8dacf;border-radius:13px;padding:20px;text-align:center;color:var(--muted);font-size:13px}.cart-lines{display:grid;gap:12px}.cart-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.cart-line small{color:var(--muted);display:block}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:#fff;border-radius:7px;width:25px;height:25px;color:var(--orange-dark);font-weight:800}.subtotal{display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-weight:800;margin-top:14px}.delivery-mode{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:14px;display:block;cursor:pointer}.delivery-mode:has(input:checked){border-color:#ee9e7d;background:#fff8f4}.mode-top{display:flex;gap:10px;align-items:flex-start}.mode-top input{accent-color:var(--orange);margin-top:3px}.mode-title{font-size:13px;font-weight:800}.mode-sub{font-size:11px;color:var(--muted);margin-top:3px}.mode-price{margin-left:auto;text-align:right;font-size:12px;font-weight:800;white-space:nowrap}.mode-price small{display:block;font-size:10px;color:var(--muted);font-weight:600}.note{background:#fff7e9;border:1px solid #f5e2bd;border-radius:11px;padding:11px 12px;color:#735320;font-size:11px;margin-top:12px}.note strong{display:block;margin-bottom:2px}.primary{width:100%;border:0;background:var(--orange);color:#fff;border-radius:12px;padding:13px 16px;font-weight:800;box-shadow:0 6px 14px #f15b2a2b;margin-top:16px}.primary:hover{background:var(--orange-dark)}.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.quiet{border:0;background:none;color:var(--muted);font-weight:700;padding:9px}.disclaimer{font-size:10px;color:#958b82;margin-top:10px;text-align:center}.hidden{display:none!important}.result{border-radius:15px;padding:17px;margin:15px 0}.result.match{background:var(--green-bg);border:1px solid #c8e9d8}.result.wait{background:#fff6e9;border:1px solid #f4dfbb}.result h3{margin:0 0 5px;font-size:16px}.result p{margin:0;color:#635d55;font-size:12px}.result .status{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;color:var(--green)}.timer{font-size:29px;font-weight:850;letter-spacing:-1px;margin:7px 0}.wallet-box{display:flex;align-items:center;justify-content:space-between;background:#f7f8f5;border-radius:12px;padding:12px 13px;margin-top:13px}.wallet-box span{font-size:11px;color:var(--muted)}.wallet-box strong{font-size:16px;color:var(--green)}.trackline{display:grid;gap:0;margin:18px 0}.track-step{display:flex;gap:12px;position:relative;padding-bottom:17px}.track-step:last-child{padding-bottom:0}.track-step:not(:last-child):before{content:"";position:absolute;width:2px;background:#e8e1d9;top:16px;bottom:0;left:7px}.track-dot{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #d8cec4;z-index:1;flex:none}.track-step.done .track-dot{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px #fff}.track-step.current .track-dot{border-color:var(--orange);background:#fff0e8}.track-copy strong{font-size:12px;display:block}.track-copy small{color:var(--muted);font-size:11px}.pickup-card{background:#f8f4ef;border-radius:13px;padding:13px;margin-top:15px}.pickup-card small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.pickup-card strong{display:block;font-size:13px;margin-top:4px}.pickup-card p{font-size:11px;color:var(--muted);margin:3px 0 0}.demo-tools{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}.demo-tools summary{cursor:pointer;color:var(--muted);font-size:11px;font-weight:700}.demo-buttons{display:flex;gap:7px;margin-top:10px}.demo-buttons button{border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 9px;font-size:10px;font-weight:700;color:#625a53}.foot{color:#a2988e;font-size:10px;text-align:center;padding:23px 0 0}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2b2926;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;z-index:5;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
-    @media(max-width:900px){.layout{grid-template-columns:1fr}.side-card{position:static}.hero{align-items:flex-start;flex-direction:column}.steps{padding-bottom:0}.restaurant-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:560px){.shell{padding:0 14px 28px}.topbar{height:66px}.top-right .top-label{display:none}.hero{padding:25px 0 19px}.hero h1{font-size:30px}.steps{width:100%;justify-content:space-between}.step{font-size:10px;gap:5px}.step-line{width:10px}.main-card,.side-card{padding:17px;border-radius:16px}.campus-row{grid-template-columns:1fr}.restaurant-grid{gap:7px}.restaurant{padding:8px}.restaurant.selected{padding:7px}.food-art{height:66px;font-size:33px}.restaurant strong{font-size:11px}.restaurant .meta{font-size:9px}.menu-item{padding:9px}.menu-emoji{width:39px;height:39px}.price{font-size:12px}.add-btn{min-width:54px;padding:7px 9px}}
+    :root {
+      --bg: #fff8f1;
+      --surface: #ffffff;
+      --surface-2: #fdf2e6;
+      --border: #f0dfd0;
+      --text: #1c1917;
+      --muted: #6b625b;
+      --orange: #fc8019;
+      --orange-dark: #d96408;
+      --orange-soft: rgba(252, 128, 25, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.10);
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .app { max-width: 920px; margin: 0 auto; padding: 16px 16px 40px; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; padding: 10px 0 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--orange);
+      color: #fff; display: grid; place-items: center; font-size: 18px;
+    }
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .wallet-chip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 600;
+    }
+    .wallet-chip span { color: var(--green); }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: var(--orange-soft); border: 1px solid rgba(252, 128, 25, 0.35);
+      color: #7c3800; padding: 9px 13px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .step-pill {
+      white-space: nowrap; font-size: 12px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: 0.15s ease;
+    }
+    .step-pill.active { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 700; }
+    .step-pill.done { background: var(--green-soft); border-color: rgba(22,163,74,0.3); color: #15803d; }
+    .step-pill:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Card */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--orange-dark); margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; }
+    h2 { margin: 0 0 8px; font-size: 21px; }
+    p.lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+    .hint { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 12px 0 0; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .choice-card {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface);
+      cursor: pointer; text-align: left; transition: 0.15s ease; width: 100%;
+    }
+    .choice-card:hover { border-color: var(--orange); }
+    .choice-card.selected { border-color: var(--orange); background: var(--orange-soft); }
+    .choice-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--text); }
+    .choice-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px; margin-top: 8px;
+    }
+    .badge-orange { background: var(--orange-soft); color: var(--orange-dark); }
+    .badge-green { background: var(--green-soft); color: #15803d; }
+    .badge-muted { background: #f3ece4; color: var(--muted); }
+
+    /* Menu & Cart */
+    .split { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+    .menu-row, .cart-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .menu-row:last-child, .cart-row:last-child { border-bottom: none; }
+    .cart-panel {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); cursor: pointer; font-weight: 700;
+    }
+
+    /* Buttons */
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      border-radius: 11px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .btn.primary:hover { background: var(--orange-dark); }
+    .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.danger { background: var(--red-soft); border-color: rgba(220,38,38,0.3); color: var(--red); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+
+    /* Matching timer */
+    .timer-box {
+      text-align: center; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 16px; margin: 14px 0;
+    }
+    .timer-num { font-size: 46px; font-weight: 800; color: var(--orange-dark); font-variant-numeric: tabular-nums; }
+    .progress-track { height: 8px; background: #eddcc9; border-radius: 999px; overflow: hidden; margin: 14px auto 0; max-width: 420px; }
+    .progress-fill { height: 100%; background: var(--orange); width: 100%; transition: width 0.35s linear; }
+
+    /* Comparison table */
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); font-size: 12.5px; color: var(--muted); }
+
+    /* Wallet confirmation */
+    .wallet-hero {
+      background: var(--green-soft); border: 1px solid rgba(22,163,74,0.3);
+      border-radius: 16px; padding: 22px; text-align: center; margin: 12px 0 18px;
+    }
+    .wallet-amount { font-size: 40px; font-weight: 800; color: var(--green); }
+
+    /* Tracking */
+    .timeline { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .timeline li {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .timeline li.done { border-color: rgba(22,163,74,0.35); background: var(--green-soft); color: #14532d; }
+    .timeline li.current { border-color: var(--orange); background: var(--orange-soft); color: var(--text); font-weight: 600; }
+    .dot {
+      width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0; font-size: 12px; font-weight: 700;
+      display: grid; place-items: center; background: var(--border); color: var(--muted);
+    }
+    .timeline li.done .dot { background: var(--green); color: #fff; }
+    .timeline li.current .dot { background: var(--orange); color: #fff; }
+
+    .pin-box {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--surface-2); border: 1px dashed var(--orange); border-radius: 12px; padding: 12px 16px;
+      margin-top: 14px;
+    }
+    .pin-code { font-size: 22px; font-weight: 800; letter-spacing: 0.14em; color: var(--orange-dark); }
+
+    .summary-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: 12.5px; color: var(--muted);
+    }
+    .summary-strip span {
+      background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
+  <div class="app">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark">↗</div><div>CampusSync<small>Food, in sync with campus</small></div></div>
-      <div class="top-right"><span class="pill">Student preview</span><span class="top-label">Aarav · North Campus</span><div class="avatar">A</div></div>
-    </header>
-    <section class="hero">
-      <div><p class="eyebrow">Your campus food companion</p><h1>Good food finds its people.</h1><p>Order what you love. If a nearby student orders from the same place, choose a shared drop and get eligible delivery-fee savings as Swiggy wallet credit.</p></div>
-      <div class="steps" aria-label="Order steps"><div class="step active" id="step1"><span class="n">1</span>Choose</div><div class="step-line"></div><div class="step" id="step2"><span class="n">2</span>Match</div><div class="step-line"></div><div class="step" id="step3"><span class="n">3</span>Collect</div></div>
-    </section>
-    <main class="layout">
-      <section class="main-card" id="order-panel">
-        <div class="section-head"><div><h2>Where should we meet your order?</h2><p>Pick a shared campus collection point. No room number needed.</p></div><span class="pill">Step 01</span></div>
-        <div class="campus-row">
-          <div class="field"><label for="campus">Campus</label><select id="campus"><option>North Campus</option><option>South Campus</option><option>City Campus</option></select></div>
-          <div class="field"><label for="pickup">Pickup point</label><select id="pickup"><option>Hostel A · Main Gate</option><option>Central Library · Entrance</option><option>Student Centre · Food Court</option></select></div>
+      <div class="brand">
+        <div class="brand-badge">↗</div>
+        <div>
+          CampusSync
+          <div style="font-size:11.5px; font-weight:500; color:var(--muted);">Swiggy Food for Thought 2.0 · Member 1</div>
         </div>
-        <div class="section-rule"></div>
-        <div class="section-head"><div><h2>What are you craving?</h2><p>Choose a restaurant, then add your favourites.</p></div><span class="pill">Illustrative menu</span></div>
-        <div class="restaurant-grid" id="restaurants"></div>
-        <div class="section-head" style="margin-bottom:12px"><div><h2 id="menu-heading">Popular at Tadka House</h2><p>Sample menu for the student journey demo.</p></div></div>
-        <div class="menu-list" id="menu-list"></div>
+      </div>
+      <div class="top-right">
+        <div class="wallet-chip">Swiggy Wallet: <span id="walletTop">₹0</span></div>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Illustrative prototype estimates:</strong> Delivery fees, wait times, and Swiggy Wallet credits shown in this demo are sample figures—not actual Swiggy pricing.
+    </div>
+
+    <nav class="stepper" id="stepper"></nav>
+
+    <main class="card">
+      <!-- SCREEN 1: Welcome & Campus Selection -->
+      <section class="screen active" id="screen-1">
+        <div class="eyebrow">Screen 1 of 9 · Welcome</div>
+        <h1>Share the drop, not the delivery fee.</h1>
+        <p class="lead">Opt into a 5-minute post-checkout matching window with classmates ordering from the same restaurant to the same campus pickup point.</p>
+
+        <div class="eyebrow" style="margin-top:16px;">Select your campus</div>
+        <div class="grid-3" id="campusGrid"></div>
+
+        <div class="actions">
+          <span class="hint" style="margin:0;">Prototype rule: Matching starts only after checkout.</span>
+          <button class="btn primary" id="toStep2" disabled>Continue to Pickup Point →</button>
+        </div>
       </section>
-      <aside class="side-card" id="cart-panel">
-        <div id="cart-state">
-          <div class="cart-title"><h2>Your order</h2><span class="cart-count" id="cart-count">0 items</span></div>
-          <div id="cart-lines" class="empty">Your cart is waiting for something delicious.</div>
-          <div id="cart-totals" class="hidden"></div>
-          <div id="delivery-options" class="hidden">
-            <div class="section-rule"></div>
-            <div class="cart-title"><h2>Choose delivery</h2></div>
-            <label class="delivery-mode"><div class="mode-top"><input type="radio" name="delivery" value="shared" checked><div><div class="mode-title">Try CampusSync shared drop</div><div class="mode-sub">We’ll look for a compatible campus order for up to 5 minutes.</div></div><div class="mode-price">₹30<small>fee charged*</small></div></div></label>
-            <label class="delivery-mode"><div class="mode-top"><input type="radio" name="delivery" value="individual"><div><div class="mode-title">Regular individual delivery</div><div class="mode-sub">No matching wait. Delivered to your chosen pickup point.</div></div><div class="mode-price">₹30<small>fee estimate*</small></div></div></label>
-            <div class="note"><strong>Potential wallet credit: ₹12</strong>If a shared batch is confirmed, ₹12 is credited to your Swiggy wallet. Your effective fee would be ₹18. Demo estimate only.</div>
-            <button class="primary" id="place-order" disabled>Place order · ₹0</button>
-            <div class="disclaimer">*Demo estimates only. Not actual Swiggy pricing.</div>
+
+      <!-- SCREEN 2: Hostel & Pickup-Point Selection -->
+      <section class="screen" id="screen-2">
+        <div class="eyebrow">Screen 2 of 9 · Pickup Point</div>
+        <h2>Choose your hostel & shared pickup point</h2>
+        <p class="lead">Restaurants only receive the shared pickup point label and batch ID—never your room number or personal phone details.</p>
+
+        <div class="summary-strip" id="strip2"></div>
+        <div class="grid-2" id="pickupGrid"></div>
+
+        <div class="actions">
+          <button class="btn" onclick="goTo(1)">← Back</button>
+          <button class="btn primary" id="toStep3" disabled>Browse Restaurants →</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Restaurant Discovery -->
+      <section class="screen" id="screen-3">
+        <div class="eyebrow">Screen 3 of 9 · Discovery</div>
+        <h2>Campus restaurants eligible for CampusSync</h2>
+        <p class="lead">Orders from the same restaurant heading to the same pickup point within 5 minutes can batch together.</p>
+
+        <div class="summary-strip" id="strip3"></div>
+        <div class="grid-2" id="restaurantGrid"></div>
+
+        <div class="actions">
+          <button class="btn" onclick="goTo(2)">← Change Pickup Point</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Restaurant Menu & Individual Cart -->
+      <section class="screen" id="screen-4">
+        <div class="eyebrow">Screen 4 of 9 · Menu & Cart</div>
+        <h2 id="menuRestTitle">Restaurant Menu</h2>
+        <p class="lead" id="menuRestMeta">Build your individual cart. Batch matching is evaluated after checkout.</p>
+
+        <div class="split">
+          <div id="menuList"></div>
+          <div class="cart-panel">
+            <h3 style="margin:0 0 10px; font-size:16px;">Your individual cart</h3>
+            <div id="cartList" class="hint" style="margin:0;">Cart is empty. Add items from the menu.</div>
+            <div id="cartSubtotalBox" style="margin-top:12px; font-size:14px; font-weight:700;"></div>
           </div>
         </div>
-        <div id="matching-state" class="hidden">
-          <div class="cart-title"><h2>Finding your campus match</h2><span class="pill">Step 02</span></div>
-          <div class="result wait"><div class="status" style="color:#9a6912">Match window open</div><h3>Your order is in the queue</h3><p>We’re checking for another order from Tadka House going to Hostel A · Main Gate.</p><div class="timer" id="timer">05:00</div><p>We’ll search for up to 5 minutes. If a match is found, the restaurant receives the eligible batch together.</p></div>
-          <div class="wallet-box"><span>Possible Swiggy wallet credit<br><small>Only if a match is confirmed</small></span><strong>₹12</strong></div>
-          <button class="quiet" id="cancel-match" style="width:100%">Cancel request</button>
-          <details class="demo-tools"><summary>Demo controls</summary><div class="demo-buttons"><button id="demo-match">Simulate a match</button><button id="demo-timeout">Simulate no match</button></div></details>
-          <div class="disclaimer">Prices shown are illustrative for the prototype.</div>
+
+        <div class="actions">
+          <button class="btn" onclick="goTo(3)">← Other Restaurants</button>
+          <button class="btn primary" id="toStep5" disabled>Proceed to Checkout →</button>
         </div>
-        <div id="match-offer-state" class="hidden">
-          <div class="cart-title"><h2>We found your match</h2><span class="pill">Your choice</span></div>
-          <div class="result match"><div class="status">Compatible campus batch</div><h3>2 other students · Tadka House</h3><p>Same campus pickup point. The restaurant can prepare the batch together.</p></div>
-          <div class="wallet-box"><span>Confirm the shared drop<br><small>₹30 fee charged · ₹12 wallet credit after confirmation</small></span><strong>₹12</strong></div>
-          <div class="pickup-card"><small>Delivery estimate</small><strong>Shared: 28–33 min · Individual: 22–27 min</strong><p>Illustrative timing only. Shared delivery may take a little longer.</p></div>
-          <button class="primary" id="accept-match">Accept shared drop · get ₹12 wallet credit</button>
-          <button class="quiet" id="decline-match" style="width:100%">Keep individual delivery · no wallet credit</button>
-          <div class="disclaimer">Demo prices and times only. Not actual Swiggy estimates.</div>
+      </section>
+
+      <!-- SCREEN 5: Checkout & Delivery Preference -->
+      <section class="screen" id="screen-5">
+        <div class="eyebrow">Screen 5 of 9 · Checkout</div>
+        <h2>Choose your delivery preference</h2>
+        <p class="lead">Pay individually as usual. Shared delivery is completely opt-in—eligible savings are credited to your Swiggy Wallet, not a bank account.</p>
+
+        <div class="summary-strip" id="strip5"></div>
+
+        <div class="grid-2">
+          <button type="button" class="choice-card selected" id="prefShared" onclick="setDeliveryMode('shared')">
+            <div class="choice-title">Shared Delivery (Opt-in)</div>
+            <div class="choice-sub">Pay est. ₹39 fee now. Enter a 5-min post-checkout match window. If matched, est. ₹15 credited to <strong>Swiggy Wallet</strong>.</div>
+            <span class="badge badge-orange">Est. ₹15 Wallet Credit</span>
+          </button>
+
+          <button type="button" class="choice-card" id="prefIndividual" onclick="setDeliveryMode('individual')">
+            <div class="choice-title">Individual Delivery</div>
+            <div class="choice-sub">Pay est. ₹39 fee. No matching window and no extra wait. No wallet credit applies.</div>
+            <span class="badge badge-muted">Standard</span>
+          </button>
         </div>
-        <div id="matched-state" class="hidden">
-          <div class="cart-title"><h2>Batch confirmed</h2><span class="pill">Step 03</span></div>
-          <div class="result match"><div class="status">Campus batch ready</div><h3>You’re sharing the drop 🎉</h3><p>3 student orders from Tadka House are heading to the same pickup point.</p></div>
-          <div class="wallet-box"><span>Credit to Swiggy wallet<br><small>Illustrative demo amount</small></span><strong>+₹12</strong></div>
-          <div class="trackline"><div class="track-step done"><div class="track-dot"></div><div class="track-copy"><strong>Orders matched</strong><small>Batch CS-104 · Hostel A</small></div></div><div class="track-step done"><div class="track-dot"></div><div class="track-copy"><strong>Restaurant preparing</strong><small>Restaurant received the campus batch</small></div></div><div class="track-step current"><div class="track-dot"></div><div class="track-copy"><strong>On the way to pickup point</strong><small>We’ll update this status in the demo</small></div></div><div class="track-step"><div class="track-dot"></div><div class="track-copy"><strong>Ready to collect</strong><small>Hostel A · Main Gate</small></div></div></div>
-          <div class="pickup-card"><small>Shared pickup point</small><strong id="matched-pickup">Hostel A · Main Gate</strong><p>Show your order code at collection. Please don’t share room details.</p></div>
-          <button class="primary" id="mark-ready">Simulate arrival at pickup</button>
-          <button class="quiet" id="start-over" style="width:100%">Start a new order</button>
+
+        <div class="cart-panel" style="margin-top:16px;" id="checkoutTotals"></div>
+
+        <div class="actions">
+          <button class="btn" onclick="goTo(4)">← Back to Cart</button>
+          <button class="btn primary" id="placeOrderBtn">Place Order & Start Matching →</button>
         </div>
-        <div id="ready-state" class="hidden">
-          <div class="cart-title"><h2>Ready to collect</h2><span class="pill">Arrived</span></div>
-          <div class="result match"><div class="status">At your pickup point</div><h3>Your food is here 🍱</h3><p>Batch CS-104 has arrived at the shared campus pickup point.</p></div>
-          <div class="pickup-card"><small>Collect from</small><strong id="ready-pickup">Hostel A · Main Gate</strong><p>Order code <b>CS-104-A</b> · Your wallet credit is shown as a demo estimate.</p></div>
-          <button class="primary" id="start-over-ready">Place another order</button>
+      </section>
+
+      <!-- SCREEN 6: Matching Countdown -->
+      <section class="screen" id="screen-6">
+        <div class="eyebrow">Screen 6 of 9 · Matching Countdown</div>
+        <h2>Finding compatible orders…</h2>
+        <p class="lead" id="matchRuleLine"></p>
+
+        <div class="timer-box">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">TIME LEFT IN MATCHING WINDOW</div>
+          <div class="timer-num" id="countdownDisplay">05:00</div>
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+          <div class="hint">In this demo, use the buttons below to simulate either outcome immediately.</div>
         </div>
-        <div id="fallback-state" class="hidden">
-          <div class="cart-title"><h2>No match this time</h2><span class="pill">Window ended</span></div>
-          <div class="result wait"><h3>Keep your order moving</h3><p>No compatible order arrived within 5 minutes. Choose regular delivery to continue, or cancel the request.</p></div>
-          <div class="wallet-box"><span>Regular delivery fee estimate</span><strong>₹30</strong></div>
-          <p class="disclaimer" style="text-align:left">No wallet credit is issued when a shared batch is not formed.</p>
-          <button class="primary" id="fallback-regular">Continue with regular delivery</button>
-          <button class="quiet" id="fallback-cancel" style="width:100%">Cancel order request</button>
+
+        <div class="actions" style="justify-content:center;">
+          <button class="btn primary" onclick="resolveMatch(true)">Simulate Match Found (3 Orders)</button>
+          <button class="btn" onclick="resolveMatch(false)">Simulate No Match</button>
+          <button class="btn danger" onclick="cancelFlow()">Cancel Order</button>
         </div>
-        <div id="regular-state" class="hidden">
-          <div class="cart-title"><h2>Order confirmed</h2><span class="pill">Individual delivery</span></div>
-          <div class="result match"><h3>Your order is on its way</h3><p>Regular delivery selected. No CampusSync matching wait applies.</p></div>
-          <div class="pickup-card"><small>Pickup point</small><strong id="regular-pickup">Hostel A · Main Gate</strong><p>Delivery fee estimate: ₹30 · Demo pricing only.</p></div>
-          <button class="primary" id="start-over-regular">Start a new order</button>
+      </section>
+
+      <!-- SCREEN 7: Match Result & Fee Comparison -->
+      <section class="screen" id="screen-7">
+        <div class="eyebrow">Screen 7 of 9 · Match Result & Comparison</div>
+        <h2 id="resultHeading">Batch Match Result</h2>
+        <p class="lead" id="resultLead"></p>
+
+        <div id="comparisonTableWrap"></div>
+
+        <div class="actions" id="resultActions"></div>
+      </section>
+
+      <!-- SCREEN 8: Wallet-Credit Confirmation -->
+      <section class="screen" id="screen-8">
+        <div class="eyebrow">Screen 8 of 9 · Wallet Credit</div>
+        <h2>Swiggy Wallet credit confirmed</h2>
+        <p class="lead">Because your order joined a compatible campus batch, your estimated delivery-fee saving is credited to your <strong>Swiggy Wallet</strong> (not refunded to a bank account).</p>
+
+        <div class="wallet-hero">
+          <div style="font-size:13px; color:#15803d; font-weight:700;">CREDITED TO SWIGGY WALLET (ESTIMATE)</div>
+          <div class="wallet-amount">+₹15</div>
+          <div style="font-size:13px; color:#14532d; margin-top:4px;">Updated demo balance: <strong id="walletConfirmBalance">₹15</strong></div>
         </div>
-      </aside>
+
+        <div class="cart-panel" id="batchSummaryCard"></div>
+
+        <div class="actions">
+          <button class="btn" onclick="goTo(7)">← Back</button>
+          <button class="btn green" onclick="startTracking('shared')">Track Batch & Pickup →</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Order Tracking & Collection -->
+      <section class="screen" id="screen-9">
+        <div class="eyebrow">Screen 9 of 9 · Order Tracking & Collection</div>
+        <h2 id="trackTitle">Tracking your order</h2>
+        <p class="lead" id="trackSubtitle"></p>
+
+        <ul class="timeline" id="timelineList"></ul>
+
+        <div class="pin-box">
+          <div>
+            <div style="font-size:12px; color:var(--muted);">SHARED PICKUP VERIFICATION PIN</div>
+            <div style="font-size:13px; font-weight:600;" id="pickupLabelTrack"></div>
+          </div>
+          <div class="pin-code" id="pickupPin">4829</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="resetDemo()">Start New Demo Order</button>
+          <button class="btn primary" id="nextStageBtn" onclick="advanceTracking()">Advance Demo Stage →</button>
+        </div>
+      </section>
     </main>
-    <footer class="foot">CampusSync is a student concept prototype · All restaurants, prices, orders, and wallet credits are simulated.</footer>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const restaurants = [
-      {name:"Tadka House",cuisine:"North Indian · 20–25 min",rating:"4.5",emoji:"🍛",items:[{name:"Paneer rice bowl",desc:"Smoky paneer · jeera rice · mint raita",price:149,emoji:"🥘"},{name:"Rajma comfort bowl",desc:"Slow-cooked rajma · steamed rice",price:129,emoji:"🍲"},{name:"Masala dosa",desc:"Crisp dosa · potato masala · chutneys",price:119,emoji:"🥞"}]},
-      {name:"Green Fork",cuisine:"Fresh bowls · 25–30 min",rating:"4.4",emoji:"🥗",items:[{name:"Campus power bowl",desc:"Grains · roasted vegetables · herbed dip",price:169,emoji:"🥗"},{name:"Paneer wrap",desc:"Grilled paneer · crunchy slaw",price:139,emoji:"🌯"},{name:"Fruit & yogurt cup",desc:"Seasonal fruit · chilled yogurt",price:89,emoji:"🍓"}]},
-      {name:"The Noodle Stop",cuisine:"Asian · 20–30 min",rating:"4.3",emoji:"🍜",items:[{name:"Chilli garlic noodles",desc:"Wok-tossed noodles · spring onion",price:159,emoji:"🍜"},{name:"Crispy tofu rice",desc:"Tofu · vegetables · sesame rice",price:179,emoji:"🍱"},{name:"Veg momo box",desc:"Steamed dumplings · house dip",price:119,emoji:"🥟"}]}
+    const CAMPUSES = [
+      { id: "iitm", name: "IITM Campus", hostels: ["Hostel A Gate", "Hostel B Gate", "Library Plaza", "Main Canteen Bay"] },
+      { id: "north", name: "North Campus", hostels: ["Tagore Hostel Gate", "Science Block Drop", "Central Lawn", "Girls Hostel Gate"] },
+      { id: "south", name: "South Campus", hostels: ["Block C Gate", "Sports Complex Bay", "Reading Room Gate", "South Gate"] }
     ];
-    let selected = 0, cart = {}, timerInterval = null, remaining = 300;
-    const $ = id => document.getElementById(id);
-    const money = n => `₹${n}`;
-    function renderRestaurants(){ $('restaurants').innerHTML = restaurants.map((r,i)=>`<button class="restaurant ${i===selected?'selected':''}" data-rest="${i}"><div class="food-art">${r.emoji}</div><strong>${r.name}</strong><div class="meta">★ ${r.rating} · ${r.cuisine}</div></button>`).join(''); document.querySelectorAll('[data-rest]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.rest);renderRestaurants();renderMenu()})); }
-    function renderMenu(){ $('menu-heading').textContent=`Popular at ${restaurants[selected].name}`; $('menu-list').innerHTML=restaurants[selected].items.map((item,i)=>`<div class="menu-item"><div class="menu-emoji">${item.emoji}</div><div class="menu-copy"><strong>${item.name}</strong><p>${item.desc}</p></div><span class="price">${money(item.price)}</span><button class="add-btn" data-add="${i}">ADD</button></div>`).join(''); document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const item=restaurants[selected].items[Number(b.dataset.add)],key=`${selected}-${item.name}`;cart[key]?cart[key].qty++:cart[key]={...item,restaurant:selected,qty:1};renderCart();toast(`${item.name} added`)})); }
-    function renderCart(){const entries=Object.entries(cart);let count=entries.reduce((s,[,x])=>s+x.qty,0),subtotal=entries.reduce((s,[,x])=>s+x.qty*x.price,0);$('cart-count').textContent=`${count} ${count===1?'item':'items'}`;if(!count){$('cart-lines').className='empty';$('cart-lines').textContent='Your cart is waiting for something delicious.';$('cart-totals').classList.add('hidden');$('delivery-options').classList.add('hidden');$('place-order').disabled=true;return} $('cart-lines').className='cart-lines';$('cart-lines').innerHTML=entries.map(([key,x])=>`<div class="cart-line"><div><strong>${x.name}</strong><small>${restaurants[x.restaurant].name} · ${money(x.price)} each</small></div><div class="qty"><button data-minus="${key}" aria-label="Remove one ${x.name}">−</button><b>${x.qty}</b><button data-plus="${key}" aria-label="Add one ${x.name}">+</button></div></div>`).join('');document.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const x=cart[b.dataset.minus];if(x.qty<=1)delete cart[b.dataset.minus];else x.qty--;renderCart()}));document.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[b.dataset.plus].qty++;renderCart()}));$('cart-totals').classList.remove('hidden');$('cart-totals').innerHTML=`<div class="subtotal"><span>Food subtotal</span><span>${money(subtotal)}</span></div>`;$('delivery-options').classList.remove('hidden');$('place-order').disabled=false;$('place-order').textContent=`Place order · ${money(subtotal+selectedFee())}`;document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{$('place-order').textContent=`Place order · ${money(subtotal+selectedFee())}`}));}
-    function selectedFee(){return 30}
-    function show(id){['cart-state','matching-state','match-offer-state','matched-state','ready-state','fallback-state','regular-state'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-    function startTimer(){clearInterval(timerInterval);remaining=300;const tick=()=>{const min=String(Math.floor(remaining/60)).padStart(2,'0'),sec=String(remaining%60).padStart(2,'0');$('timer').textContent=`${min}:${sec}`;if(remaining<=0){clearInterval(timerInterval);show('fallback-state')}remaining--};tick();timerInterval=setInterval(tick,1000)}
-    function chosenPickup(){return $('pickup').value}
-    $('place-order').addEventListener('click',()=>{const shared=document.querySelector('input[name="delivery"]:checked').value==='shared';if(shared){show('matching-state');startTimer();$('step2').classList.add('active');$('step1').classList.remove('active');toast('Order request placed. Matching starts now.')}else{show('regular-state');$('regular-pickup').textContent=chosenPickup();$('step2').classList.add('active');$('step1').classList.remove('active');toast('Individual delivery selected.')}});
-    $('demo-match').addEventListener('click',()=>{clearInterval(timerInterval);show('match-offer-state');toast('A compatible campus batch was simulated.')});
-    $('accept-match').addEventListener('click',()=>{$('matched-pickup').textContent=chosenPickup();show('matched-state');$('step3').classList.add('active');toast('Shared drop confirmed. Wallet credit is simulated.')});
-    $('decline-match').addEventListener('click',()=>{show('regular-state');$('regular-pickup').textContent=chosenPickup();$('step3').classList.add('active');toast('Continuing with individual delivery.')});
-    $('demo-timeout').addEventListener('click',()=>{clearInterval(timerInterval);show('fallback-state');toast('Demo: no match arrived in the window.')});
-    $('cancel-match').addEventListener('click',()=>{clearInterval(timerInterval);show('cart-state');$('step2').classList.remove('active');toast('Matching request cancelled.')});
-    $('fallback-regular').addEventListener('click',()=>{show('regular-state');$('regular-pickup').textContent=chosenPickup();$('step3').classList.add('active');toast('Continuing with regular delivery.')});
-    $('fallback-cancel').addEventListener('click',()=>{show('cart-state');$('step2').classList.remove('active');toast('Order request cancelled.')});
-    $('mark-ready').addEventListener('click',()=>{$('ready-pickup').textContent=chosenPickup();show('ready-state');toast('Demo: batch arrived at pickup.')});
-    function reset(){clearInterval(timerInterval);cart={};renderCart();show('cart-state');$('step1').classList.add('active');$('step2').classList.remove('active');$('step3').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})}
-    $('start-over').addEventListener('click',reset);$('start-over-ready').addEventListener('click',reset);$('start-over-regular').addEventListener('click',reset);
-    let toastTimeout;function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').classList.remove('show'),2200)}
-    renderRestaurants();renderMenu();renderCart();
-  </script>
-</body>
-</html>
+
+    const RESTAURANTS = [
+      {
+        id: "bowl", name: "Campus Bowl Kitchen", cuisine: "Rolls · Combos · North Indian", eta: "22–28 min", rating: "4.4",
+        items: [
+          { id: 101, name: "Paneer Tikka Roll", price: 129 },
+          { id: 102, name: "Masala Maggi Combo", price: 149 },
+          { id: 103, name: "Peri Peri Fries", price: 99 }
+        ]
+      },
+      {
+        id: "brew", name: "Brew & Bite", cuisine: "Coffee · Sandwiches · Bakery", eta: "18–24 min", rating: "4.5",
+        items: [
+          { id: 201, name: "Cold Coffee + Veg Sandwich", price: 179 },
+          { id: 202, name: "Iced Lemon Tea", price: 79 },
+          { id: 203, name: "Cheese Garlic Bread", price: 119 }
+        ]
+      },
+      {
+        id: "dosa", name: "Tiffin Express", cuisine: "South Indian · Quick Meals", eta: "20–25 min", rating: "4.3",
+        items: [
+          { id: 301, name: "Ghee Roast Masala Dosa", price: 110 },
+          { id: 302, name: "Idli Sambar (3 pcs)", price: 85 },
+          { id: 303, name: "Filter Coffee", price: 45 }
+        ]
+      }
+    ];
+
+    const STEP_LABELS = [
+      "1. Campus", "2. Pickup", "3. Restaurants", "4. Menu & Cart",
+      "5. Checkout", "6. Matching", "7. Result", "8. Wallet", "9. Track"
+    ];
+
+    const EST_FEE = 39;
+    const EST_CREDIT = 15;
+    const WINDOW_SEC = 300; // 5 minutes
+
+    const state = {
+      step: 1,
+      maxReached: 1,
+      campusId: null,
+      pickup: null,
+      restaurantId: null,
+      cart: {},
+      mode: "shared",
+      wallet: 0,
+      matchFound: false,
+      timerId: null,
+      secondsLeft: WINDOW_SEC,
+      stages: [],
+      stageIdx: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function getCampus() { return CAMPUSES.find(c => c.id === state.campusId); }
+    function getRest() { return RESTAURANTS.find(r => r.id === state.restaurantId); }
+
+    function renderStepper() {
+      $("stepper").innerHTML = STEP_LABELS.map((label, i) => {
+        const num = i + 1;
+        const cls = num === state.step ? "active" : (num < state.step ? "done" : "");
+        const disabled = num > state.maxReached ? "disabled" : "";
+        return `<button type="button" class="step-pill ${cls}" ${disabled} onclick="goTo(${num})">${label}</button>`; }).join(""); }  function goTo(stepNum) { if (stepNum !== 6) clearInterval(state.timerId); state.step = stepNum; if (stepNum > state.maxReached) state.maxReached = stepNum;  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); $(`screen-${stepNum}`).classList.add("active");
+      renderStepper();
+
+      if (stepNum === 2) renderPickup();
+      if (stepNum === 3) renderRestaurants();
+      if (stepNum === 4) renderMenu();
+      if (stepNum === 5) renderCheckout();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Screen 1
+    function renderCampuses() {
+      $("campusGrid").innerHTML = CAMPUSES.map(c => `
+        <button type="button" class="choice-card ${state.campusId === c.id ? "selected" : ""}" onclick="selectCampus('${c.id}')">
+          <div class="choice-title">${c.name}</div>
+          <div class="choice-sub">${c.hostels.length} shared pickup points available</div>
+          <span class="badge badge-orange">CampusSync Ready</span>
+        </button>
+      `).join("");
+    }
+    window.selectCampus = function(id) {
+      state.campusId = id;
+      state.pickup = null;
+      $("toStep2").disabled = false;
+      $("toStep3").disabled = true;
+      renderCampuses();
+    };
+    $("toStep2").onclick = () => goTo(2);
+
+    // Screen 2
+    function renderPickup() {
+      const c = getCampus();
+      $("strip2").innerHTML = `<span>Campus: <strong>${c.name}</strong></span>`;
+      $("pickupGrid").innerHTML = c.hostels.map(h => `
+        <button type="button" class="choice-card ${state.pickup === h ? "selected" : ""}" onclick="selectPickup('${h}')">
+          <div class="choice-title">${h}</div>
+          <div class="choice-sub">Shared drop-off zone · No room number shared</div>
+        </button>
+      `).join("");
+    }
+    window.selectPickup = function(h) {
+      state.pickup = h;
+      $("toStep3").disabled = false;
+      renderPickup();
+    };
+    $("toStep3").onclick = () => goTo(3);
+
+    // Screen 3
+    function renderRestaurants() {
+      $("strip3").innerHTML = `<span>${getCampus().name}</span><span>Pickup: <strong>${state.pickup}</strong></span>`;
+      $("restaurantGrid").innerHTML = RESTAURANTS.map(r => `
+        <button type="button" class="choice-card ${state.restaurantId === r.id ? "selected" : ""}" onclick="openRestaurant('${r.id}')">
+          <div class="choice-title">${r.name}</div>
+          <div class="choice-sub">${r.cuisine}</div>
+          <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge badge-muted">★ ${r.rating}</span>
+            <span class="badge badge-muted">${r.eta}</span>
+            <span class="badge badge-orange">Batch Eligible</span>
+          </div>
+        </button>
+      `).join("");
+    }
+    window.openRestaurant = function(id) {
+      if (state.restaurantId !== id) state.cart = {}; // keep cart scoped to one restaurant
+      state.restaurantId = id;
+      goTo(4);
+    };
+
+    // Screen 4
+    function renderMenu() {
+      const r = getRest();
+      $("menuRestTitle").textContent = r.name;
+      $("menuRestMeta").textContent = `${r.cuisine} · ${r.eta} · Pickup: ${state.pickup}`;
+      $("menuList").innerHTML = r.items.map(item => {
+        const qty = state.cart[item.id] || 0;
+        return `
+          <div class="menu-row">
+            <div>
+              <div style="font-weight:7
